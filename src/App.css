@@ -319,27 +319,15 @@ footer .sp{flex:1}
 
 
 
-/* Approved AutoScale mark on original banner artwork. */
-.approved-banner > img.banner-logo-overlay{
-  position:absolute;
-  left:clamp(14px,3vw,52px);
-  top:50%;
-  transform:translateY(-50%);
-  width:clamp(76px,10vw,164px);
-  height:auto;
-  aspect-ratio:1;
-  object-fit:contain;
-  border:3px solid #fff;
-  border-radius:17%;
-  box-shadow:0 9px 26px rgba(0,0,0,.3);
-  z-index:1;
+
+/* Faithful original banner; small approved mark is layered over its left empty area. */
+.approved-banner > img.banner-artwork { display:block; width:100%; height:auto; }
+.approved-banner > img.banner-logo-overlay {
+  display:block; position:absolute; left:3.3%; top:50%; transform:translateY(-50%);
+  width:clamp(32px,6vw,96px); height:auto; aspect-ratio:1;
+  object-fit:contain; z-index:2; border:0; box-shadow:none;
+  border-radius:10px; pointer-events:none;
 }
-@media(max-width:700px){
-  .approved-banner > img.banner-logo-overlay{
-    left:10px;
-    width:clamp(40px,11vw,58px);
-    height:auto;
-    object-fit:contain;
-    border-width:2px;
-  }
+@media(max-width:700px) {
+  .approved-banner > img.banner-logo-overlay { left:8px; width:clamp(27px,7vw,45px); height:auto; object-fit:contain; }
 }
