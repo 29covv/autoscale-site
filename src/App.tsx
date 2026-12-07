@@ -5,6 +5,37 @@ import './App.css';
 // Prevent two initialisations under React StrictMode in development.
 let siteScriptLoaded = false;
 
+// Only correct public-facing AI terminology. Keep existing HTML structure,
+// styling, script contents, URL destinations, and Calendly prefill unchanged.
+function removeAiFromVisibleText(html: string): string {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const tidy = (value: string): string => value
+    .replace(/\bAI automation\b/gi, match => match === match.toUpperCase() ? 'AUTOMATION' : 'automation')
+    .replace(/\bAI solutions\b/gi, 'automation solutions')
+    .replace(/\bAI experts\b/gi, 'automation specialists')
+    .replace(/Use your clients' data to train AI/gi, "Use your clients' data for unapproved purposes")
+    .replace(/\bAI-powered\b/gi, 'automated')
+    .replace(/\bAI\b/g, 'automation');
+
+  const walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
+  let node: Node | null;
+  while ((node = walker.nextNode())) {
+    const parentTag = node.parentElement?.tagName.toLowerCase();
+    if (parentTag === 'script' || parentTag === 'style' || parentTag === 'noscript') continue;
+    if (node.textContent && /\bAI\b/i.test(node.textContent)) {
+      node.textContent = tidy(node.textContent);
+    }
+  }
+  template.content.querySelectorAll('*').forEach(element => {
+    for (const name of ['alt', 'title', 'aria-label', 'placeholder']) {
+      const oldValue = element.getAttribute(name);
+      if (oldValue && /\bAI\b/i.test(oldValue)) element.setAttribute(name, tidy(oldValue));
+    }
+  });
+  return template.innerHTML;
+}
+
 /** AutoScale Systems: responsive broker automation website. */
 export default function App() {
   useEffect(() => {
@@ -38,5 +69,5 @@ export default function App() {
   }, []);
 
   // First-party site content only; not untrusted external HTML.
-  return <div dangerouslySetInnerHTML={{ __html: siteHtml }} />;
+  return <div dangerouslySetInnerHTML={{ __html: removeAiFromVisibleText(siteHtml) }} />;
 }
