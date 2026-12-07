@@ -40,4 +40,3 @@ export default function App() {
   // First-party site content only; not untrusted external HTML.
   return <div dangerouslySetInnerHTML={{ __html: siteHtml }} />;
 }
-
